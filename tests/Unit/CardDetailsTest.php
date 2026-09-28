@@ -40,6 +40,10 @@ it('rejects malformed card data', function () {
 it('keeps the card number and cvn out of every kind of dump', function (Closure $dump) {
     $output = $dump(new CardDetails('5123456789012346', '05/29', '987', 'Jane Citizen'));
 
+    // Dumpers print object handles (#987); once a long run has created
+    // enough objects, one can equal the CVN.
+    $output = (string) preg_replace('/#\d+/', '#', $output);
+
     expect($output)->not->toContain('5123456789012346')
         ->not->toContain('987');
 })->with([
